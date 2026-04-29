@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name={"viewport" content="width=device-width, initial-scale=1.0">
+	<title>Great Number Game</title>
+	<style>
+		.box { width: 200px; height: 200px; margin: 20px auto; color: white; display: flex; align-items: center;justify-content: center; flex-direction: column;}
+		.red {background-color: red;}
+		.green { background-color: green;}
+		.black { background-color: #2c3e50;}
+	</style>
+</head>
+<body style="text-align: center;">
+	<h1>Welcome to the Great Number Game!</h1>
+	<p>I am thinking of a number between 1 and 100...</p>
+	<p> attempts: <strong>{{ session['attempts'] }}</strong></p>
+	{% if session['status'] == 'low' %}
+		<div class="box red"><h2> Too Low</h2></div>
+	{% elif session['status'] == 'high' %}
+		<div class="box red"><h2>Too High</h2></div>
+	{% elif session['status'] == 'win' %}
+		<div class="box green">
+			<h2>{{ session['target_num'] }} was the number</h2>
+			<p> You got it in {{ session['attempts'] }} attempts</p>
+			<a href="/reset"><button>Play Again!</button></a>
+		</div>
+	{% elif session['status'] == 'lose' %}
+		<div class="box black">
+			 <h2>You Lose</h2>
+			 <p>The number was {{ session['target_num'] }}.</p>
+			 <a href="/reset"><button>Try Again</button></a>
+		</div>
+	{% endif %}
+	{% if session['status'] != 'win' and session['status'] != 'lose' %}
+		<form action="/guess" method="post">
+			<input type="number" name="guess" required min="1" max="100">
+			<input type="submit" value="Submit">
+		</form>
+	{% endif %}
+</body>
+</html>
